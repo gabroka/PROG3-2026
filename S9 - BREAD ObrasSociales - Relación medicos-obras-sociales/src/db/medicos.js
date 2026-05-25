@@ -16,7 +16,7 @@ export default class Medicos {
             await conexion.beginTransaction();
             for(const os of obras_sociales){
                 const sql = `INSERT INTO medicos_obras_sociales (id_medico, id_obra_social) VALUES (?,?);`
-                conexion.execute(sql, [id_medico, os.id_obra_social]);
+                await conexion.execute(sql, [id_medico, os.id_obra_social]);
             }   
 
             await conexion.commit();
